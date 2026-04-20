@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveOfDamar - Kisah Cinta Abadi Wawa & Damar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animasi Hati Background */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 18px;
+            animation: float 6s ease-in-out infinite;
+        }
+        .heart:before,
+        .heart:after {
+            content: '';
+            width: 10px;
+            height: 16px;
+            position: absolute;
+            left: 5px;
+            transform: rotate(-45deg);
+            background: #ff6b9d;
+            border-radius: 10px 10px 0 0;
+            transform-origin: 0 100%;
+        }
+        .heart:after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            color: #d63384;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            font-size: 1.4em;
+            color: #fff;
+            background: rgba(0,0,0,0.3);
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Music Player */
+        .music-player {
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .music-player h3 {
+            color: #d63384;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        /* Story Content */
+        .story {
+            background: rgba(255,255,255,0.95);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        .story h2 {
+            color: #d63384;
+            font-size: 2.2em;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .story h2::after {
+            content: '💕';
+            font-size: 1.5em;
+            display: block;
+            margin-top: 10px;
+        }
+
+        .story p {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .love-quote {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 30px 0;
+            font-style: italic;
+            font-size: 1.4em;
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .status {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .status-circle {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #ff6b9d, #d63384);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 10px 30px rgba(214,51,132,0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            .story { padding: 20px; }
+            .story p { font-size: 1.1em; }
+        }
+
+        /* Floating Hearts Generator */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="container">
+        <header>
+            <h1>💖 LoveOfDamar 💖</h1>
+            <div class="subtitle">Kisah Cinta Wawa & Damar yang Menyentuh Hati</div>
+        </header>
+
+        <!-- Music Player Perfect - Ed Sheeran -->
+        <div class="music-player">
+            <h3>🎵 Lagu Tema Cinta Mereka 🎵</h3>
+            <iframe width="100%" height="200" 
+                    src="https://www.youtube.com/embed/2Vv-BfVoq4g?autoplay=0&loop=1&playlist=2Vv-BfVoq4g" 
+                    title="Perfect - Ed Sheeran" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+            </iframe>
+            <p style="margin-top: 10px; color: #666; font-size: 0.9em;">
+                *Klik play untuk merasakan getar cinta mereka*
+            </p>
+        </div>
+
+        <div class="story">
+            <h2>🌹 Awal Pertemuan 🌹</h2>
+            <p>
+                Di sebuah sore yang cerah di taman kota, Wawa bertemu Damar. 
+                Wawa, gadis ceria dengan senyum yang mampu menerangi dunia, 
+                sedang membaca buku puisi di bawah pohon sakura. Damar, pemuda 
+                pendiam dengan hati penuh mimpi, sedang berlatih gitar di bangku 
+                sebelah. Tanpa sengaja, senar gitar Damar putus dan meluncur 
+                tepat ke buku Wawa. Tawa mereka pertama kali bersatu saat itu.
+            </p>
+
+            <div class="love-quote">
+                "Dalam diamnya senyummu, aku menemukan lagu yang tak pernah usai..." 
+                <br><small>~ Damar untuk Wawa 💕</small>
+            </div>
+
+            <h2>💑 Perjalanan Cinta 💑</h2>
+            <p>
+                Sejak pertemuan itu, mereka tak terpisahkan. Damar menulis lagu 
+                untuk Wawa, Wawa mengajari Damar cara mencintai dengan tulus. 
+                Mereka melewati badai kecil - cemburu, salah paham, jarak - 
+                tapi cinta mereka selalu kembali lebih kuat. Setiap malam, 
+                mereka berbagi mimpi di bawah bintang, berjanji untuk saling 
+                menjaga hingga akhir waktu.
+            </p>
+
+            <div class="status">
+                <div class="status-circle">💍 Bersama Selamanya 💍</div>
+                <h3 style="color: #d63384; margin-bottom: 10px;">Status Hubungan Saat Ini</h3>
+                <p style="font-size: 1.3em; color: #28a745; font-weight: bold;">
+                    💚 Masih Cinta Setiap Hari 💚
+                </p>
+            </div>
+
+            <h2>✨ Janji Abadi ✨</h2>
+            <p>
+                Kini, setelah 3 tahun bersama, Damar berlutut di tempat yang sama 
+                mereka bertemu pertama kali. Dengan cincin sederhana yang 
+                diukir "Wawa & Damar Forever", ia meminta Wawa menjadi 
+                <strong>istri tercinta</strong>. Air mata bahagia mengalir, 
+                dan Wawa menjawab <em>"Iya, selamanya milikmu"</em>.
+            </p>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="font-size: 1.5em; color: #d63384; font-style: italic;">
+                    "Cinta mereka adalah bukti bahwa takdir selalu punya cara 
+                    untuk menyatukan dua jiwa yang saling terpilih..."
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate Floating Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.opacity = Math.random() * 0.5 + 0.3;
+            
+            document.getElementById('heartsContainer').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Create hearts every 500ms
+        setInterval(createHeart, 500);
+
+        // Smooth scroll & other interactions
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
